@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-primary text-white font-sans overflow-hidden;
+  /* Hide main scrollbar, handle in App */
+}
+
+/* Scroll Snap Container */
+.snap-container {
+  @apply h-screen w-full overflow-y-scroll snap-y snap-mandatory;
+  scroll-behavior: smooth;
+}
+
+/* Scroll Snap Section */
+.snap-section {
+  @apply h-screen w-full snap-start flex items-center justify-center relative overflow-hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-primary;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-highlight rounded-full hover:bg-accent transition-colors;
+}
+
+/* Utility for text selection */
+::selection {
+  @apply bg-accent text-primary;
+}
